@@ -1,8 +1,9 @@
+using System.IO;
 using System.Reflection;
 
 namespace ElenasBusinessLedger.App.Services;
 
-// Reads the product version from the app assembly so About shows the build actually running.
+// Provides assembly metadata and the packaged license for the About dialog.
 public static class ApplicationInfo
 {
     public const string ProductName = "Elena's Business Ledger";
@@ -16,4 +17,16 @@ public static class ApplicationInfo
         ?? "unknown";
 
     public static string AboutText => $"{ProductName}{Environment.NewLine}Version {Version}";
+
+    // Reads the license embedded in this build so About can display it offline.
+    public static string LicenseText
+    {
+        get
+        {
+            using var stream = typeof(ApplicationInfo).Assembly.GetManifestResourceStream("ElenasBusinessLedger.App.License")
+                ?? throw new InvalidOperationException("The Ledger license text is missing from this build.");
+            using var reader = new StreamReader(stream);
+            return reader.ReadToEnd();
+        }
+    }
 }

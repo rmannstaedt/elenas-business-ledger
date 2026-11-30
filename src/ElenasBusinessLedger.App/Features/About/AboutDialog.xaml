@@ -1,0 +1,35 @@
+<Window x:Class="ElenasBusinessLedger.App.Views.AboutDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:services="clr-namespace:ElenasBusinessLedger.App.Services"
+        Title="{x:Static services:ApplicationInfo.AboutMenuText}"
+        Width="520"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="16">
+        <TextBlock Text="{x:Static services:ApplicationInfo.AboutText}"
+                   FontSize="16"
+                   TextWrapping="Wrap" />
+        <Expander x:Name="LicenseDetails"
+                  Header="MIT License"
+                  Margin="0,14,0,0">
+            <TextBox Text="{x:Static services:ApplicationInfo.LicenseText}"
+                     AutomationProperties.Name="MIT License text"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     MaxHeight="280"
+                     Margin="0,8,0,0"
+                     Padding="8" />
+        </Expander>
+        <Button Content="_Close"
+                IsDefault="True"
+                IsCancel="True"
+                HorizontalAlignment="Right"
+                MinWidth="84"
+                Margin="0,16,0,0"
+                Padding="12,6" />
+    </StackPanel>
+</Window>

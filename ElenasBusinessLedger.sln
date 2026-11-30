@@ -133,6 +133,33 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ui-review", "ui-review", "{
 		.agents\skills\ui-review\SKILL.md = .agents\skills\ui-review\SKILL.md
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{F6C2C532-8025-4D3D-AB98-858FCEB4A127}"
+	ProjectSection(SolutionItems) = preProject
+		docs\business-requirements-and-logic.md = docs\business-requirements-and-logic.md
+		docs\marketing-flyer.pdf = docs\marketing-flyer.pdf
+		docs\setup.md = docs\setup.md
+		docs\setup.pdf = docs\setup.pdf
+		docs\troubleshooting.md = docs\troubleshooting.md
+		docs\troubleshooting.pdf = docs\troubleshooting.pdf
+		docs\tutorial.md = docs\tutorial.md
+		docs\tutorial.pdf = docs\tutorial.pdf
+		docs\user-guide.md = docs\user-guide.md
+		docs\user-guide.pdf = docs\user-guide.pdf
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "images", "images", "{A1EBF1FE-BB6B-436F-9D64-6A551C6A0CC3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "user-guide", "user-guide", "{581D7392-6704-48C2-AFAC-BE23BC728705}"
+	ProjectSection(SolutionItems) = preProject
+		docs\images\user-guide\dashboard.png = docs\images\user-guide\dashboard.png
+		docs\images\user-guide\economy.png = docs\images\user-guide\economy.png
+		docs\images\user-guide\invoice-preview.png = docs\images\user-guide\invoice-preview.png
+		docs\images\user-guide\manage-plans.png = docs\images\user-guide\manage-plans.png
+		docs\images\user-guide\resume-invoice.png = docs\images\user-guide\resume-invoice.png
+		docs\images\user-guide\settings.png = docs\images\user-guide\settings.png
+		docs\images\user-guide\student-details.png = docs\images\user-guide\student-details.png
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -196,6 +223,8 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{A1EBF1FE-BB6B-436F-9D64-6A551C6A0CC3} = {F6C2C532-8025-4D3D-AB98-858FCEB4A127}
+		{581D7392-6704-48C2-AFAC-BE23BC728705} = {A1EBF1FE-BB6B-436F-9D64-6A551C6A0CC3}
 		{B879FCF2-CBD2-4CB0-8250-C78309F5DEEF} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{7625F019-3B15-4A09-AF1B-24D553924F4C} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{ACDCDF22-D5D4-4B58-8477-D67500510733} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}

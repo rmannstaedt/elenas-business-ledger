@@ -7,6 +7,8 @@
 
   <ItemGroup>
     <None Include="Configuration\google-oauth-client.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Configuration\google-oauth-client.json')" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="ElenasBusinessLedger.App.License" />
+    <None Include="..\..\LICENSE" Link="ElenasBusinessLedger-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -18,7 +20,7 @@
     <Product>Elena's Business Ledger</Product>
     <AssemblyTitle>Elena's Business Ledger</AssemblyTitle>
     <Description>A Windows app for managing student lessons, invoices, and payments.</Description>
-    <Version>1.4.3</Version>
+    <Version>1.4.4</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
