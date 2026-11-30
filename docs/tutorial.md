@@ -1,6 +1,6 @@
 # Tutorial: From lesson to paid invoice
 
-[Open the illustrated tutorial (PDF)](tutorial.pdf).
+Follow this walkthrough with v1.4.3. Open the [printable walkthrough (PDF)](tutorial.pdf) for screenshots or see the [full user guide](user-guide.md).
 
 In this walkthrough, you will create a lesson plan, schedule one lesson for Mira, and prepare an invoice. All names, addresses, and business details below are fictional. The Google account and calendar are the ones you set up for the trial.
 
@@ -21,7 +21,7 @@ In **Application > Settings**, enter **Maple Key Studio** as the company name, *
 1. Open **Student > Manage Students** and choose **Add student**.
 2. Enter **Mira** as the short name and **Mira Vale** as the full name. Use **42 Sample Lane**, **Example City**, and `mira@example.test` for the fictional contact details. Choose **Standard** as the age bracket and keep **Active** checked.
 3. Choose **Piano 60 min** under **Active plan**. Set **Starts on** to the first day of the lesson month or another day on or before the first lesson. Under **Schedule**, set one weekly slot, such as Wednesday at **16:00**.
-4. Choose **Save**, then close **Manage Students**. If you are using the v1.3.2 installer, also close **Student Details**. The main window should now show Mira as the selected student.
+4. Choose **Save**, then close **Manage Students**. The main window should now show Mira as the selected student.
 
 ## 4. Schedule and complete one lesson
 
@@ -33,10 +33,12 @@ Once you have tried the one-lesson workflow, you can use **Add Lesson** to creat
 
 ## 5. Preview, issue, and record payment
 
-1. With Mira selected and the lesson month displayed, choose **Write Invoice** to open her preview. If your version shows the student list, select **Mira** and choose **Continue**.
+1. With Mira selected and the lesson month displayed, choose **Write Invoice** to open her preview.
 2. In the invoice preview, check the student, invoice date, included lesson, and total. With just this lesson, the total is **320 DKK** for the fictional studio. Choose **Cancel** to finish at the preview stage.
 3. To try the rest of the workflow, choose **Save & Print Invoice** from the preview. The Ledger issues an invoice to your trial folder and requests printing. On a fresh Ledger database, an invoice for November 2026 would be named `Invoice 001 November 2026 - Mira Vale.pdf`. The actual number and month follow your database and selected billing period.
 4. Under **Student Invoices**, find the issued invoice. Click **Outstanding** in the **Status** column to mark it **Paid**. The linked lesson also reflects the change.
 5. Open **Economy > Overview** for the invoice year to see how the issued invoice contributes to the period totals. Use **Export CSV** to save the report.
 
 Invoice emails and payment fields in this tutorial are sample record data. The Ledger tracks payment status from the action you take in the invoice list.
+
+If a step fails, see [Troubleshoot the Ledger](troubleshooting.md).

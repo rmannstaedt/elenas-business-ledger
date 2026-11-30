@@ -1,28 +1,23 @@
 using System.Windows;
+using ElenasBusinessLedger.App.Views;
 
 namespace ElenasBusinessLedger.App.Services;
 
-// Presents the installed application name and version from the dashboard's About command.
+// Opens the About dialog from the dashboard and keeps it with the main window.
 public sealed class AboutDialogLauncher : IAboutDialogLauncher
 {
     public Task ShowAboutAsync(CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        var owner = Application.Current?.MainWindow;
-        const MessageBoxButton button = MessageBoxButton.OK;
-        const MessageBoxImage icon = MessageBoxImage.Information;
-        const string caption = ApplicationInfo.AboutMenuText;
-
-        if (owner is null)
+        var dialog = new AboutDialog();
+        if (Application.Current?.MainWindow is { } owner)
         {
-            MessageBox.Show(ApplicationInfo.AboutText, caption, button, icon);
-        }
-        else
-        {
-            MessageBox.Show(owner, ApplicationInfo.AboutText, caption, button, icon);
+            dialog.Owner = owner;
+            dialog.WindowStartupLocation = WindowStartupLocation.CenterOwner;
         }
 
+        dialog.ShowDialog();
         return Task.CompletedTask;
     }
 }

@@ -6,11 +6,14 @@ The Ledger is a WPF desktop application for independent teachers. It schedules l
 
 ## Get started
 
-- [How to set up the Ledger](docs/setup.md) covers installation, company settings, Google Calendar, and creating a Google OAuth client for a source build.
-- [Illustrated tutorial (PDF)](docs/tutorial.pdf) follows fictional student Mira from her first lesson to a paid invoice. [Text version](docs/tutorial.md).
+- [Set up the Ledger (PDF)](docs/setup.pdf) for installation, company and printer settings, and Google Calendar.
+- [User guide (PDF)](docs/user-guide.pdf) for illustrated instructions on plans, students, lessons, invoicing, payments, and Economy.
+- [Troubleshoot the Ledger (PDF)](docs/troubleshooting.pdf) for sign-in errors, missing lessons, pending invoices, printing, and backups.
+- [One-lesson walkthrough (PDF)](docs/tutorial.pdf) follows fictional student Mira from scheduling to payment.
+- [Product flyer (PDF)](docs/marketing-flyer.pdf) gives independent music teachers a one-page overview of lessons, invoicing, and payments.
 - [Business requirements and logic](docs/business-requirements-and-logic.md) describes the domain rules for scheduling, invoicing, and reporting.
 
-The current source version is **v1.4.3**.
+The current source version is **v1.4.4**. The illustrated guides use v1.4.3 screens. When installing, check that About shows the version in the installer filename.
 
 ## Solution layout
 
@@ -40,6 +43,12 @@ Install Inno Setup 6, then run this from the repository root.
 powershell -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1
 ```
 
-The script publishes a self-contained Windows x64 build and writes `artifacts\installer\ElenasBusinessLedger-1.4.3-Setup.exe`. The app project version supplies the installer filename and version metadata. It uses `C:\Program Files (x86)\Inno Setup 6\ISCC.exe` by default. Pass `-InnoSetupCompiler` to use a different compiler path. Each build stages its files separately. A successful build replaces only the installer with the same filename after Inno Setup produces a nonempty candidate. A failed build leaves the previous installer in place.
+The script publishes a self-contained Windows x64 build and writes `artifacts\installer\ElenasBusinessLedger-1.4.4-Setup.exe`. The app project version supplies the installer filename and version metadata. It uses `C:\Program Files (x86)\Inno Setup 6\ISCC.exe` by default. Pass `-InnoSetupCompiler` to use a different compiler path. Each build stages its files separately. A successful build replaces only the installer with the same filename after Inno Setup produces a nonempty candidate. A failed build leaves the previous installer in place.
 
 To bundle Google sign-in for your build, place a Desktop OAuth client file in the app project before packaging. See [Set up a Google OAuth client](docs/setup.md#set-up-a-google-oauth-client) for the exact file location and Google Cloud steps.
+
+## License
+
+Elena's Business Ledger is licensed under the [MIT License](LICENSE). Third-party dependencies retain their own licenses, including the [QuestPDF Community License](https://www.questpdf.com/license/community.html).
+
+In the Ledger, open **Application > About Elena's Business Ledger** and expand **MIT License** to read it offline. The installer places a copy named `ElenasBusinessLedger-LICENSE.txt` in the application folder.
