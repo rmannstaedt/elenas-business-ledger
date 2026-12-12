@@ -30,11 +30,11 @@ Read the relevant subset of:
 
 - `AGENTS.md`;
 - `README.md`, if present;
-- `.ai/project-profile.md`, if present;
+- `.agents/project-profile.md`, if present;
 - relevant docs under `docs/`;
-- `.ai/context/*`, if present;
-- relevant `.ai/standards/*`;
-- existing active implementation plans under `.ai/implementation-plans/active/` to avoid overlap;
+- `.agents/context/*`, if present;
+- relevant `.agents/standards/*`;
+- existing active implementation plans under `.agents/implementation-plans/active/` to avoid overlap;
 - relevant source and test files;
 - current git status/diff when available.
 
@@ -62,7 +62,7 @@ Prefer small stages with clear rollback points. Do not mix unrelated cleanup int
 Create or update a plan under:
 
 ```text
-.ai/implementation-plans/active/
+.agents/implementation-plans/active/
 ```
 
 Use a dated, descriptive filename:
@@ -71,9 +71,9 @@ Use a dated, descriptive filename:
 YYYY-MM-DD-short-topic.md
 ```
 
-Use `.ai/templates/implementation-plan.template.md` when present.
+Use `.agents/templates/implementation-plan.template.md` when present.
 
-If an active plan already covers the same work, update it instead of creating a competing plan. If a prior plan is obsolete, recommend moving it to `.ai/implementation-plans/superseded/`.
+If an active plan already covers the same work, update it instead of creating a competing plan. If a prior plan is obsolete, recommend moving it to `.agents/implementation-plans/superseded/`.
 
 ## Plan Contents
 
@@ -99,6 +99,8 @@ A persistent plan should include:
 - decision points/open questions;
 - final user test instructions;
 - completion log.
+
+For a change to durable data, a file format, or a protocol, identify the authoritative state, who writes it, who reads it, and when readers can rely on it. Specify when cleanup is safe for retry, recovery, and reporting.
 
 ## Stage Requirements
 
@@ -141,7 +143,7 @@ Do not silently choose a default for safety-sensitive, security-sensitive, publi
 
 ## Verification Strategy
 
-Plan the narrowest useful verification for each stage.
+Choose the lowest test level that can observe the behavior at risk. Use unit or ViewModel tests for isolated rules. Exercise the real boundary when SQLite, the filesystem, an integration, or WPF interaction determines the result. Record the required environment, inputs, expected outcomes, and evidence when those details affect reproducibility.
 
 Consider:
 

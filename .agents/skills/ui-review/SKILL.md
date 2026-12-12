@@ -44,16 +44,20 @@ Read the relevant subset of:
 
 - `AGENTS.md`;
 - `README.md`;
-- `.ai/project-profile.md`, if present;
+- `.agents/project-profile.md`, if present;
 - relevant UI docs under `docs/`;
-- `.ai/standards/ui-design-standards.md`;
-- `.ai/standards/wpf-mvvm-standards.md` for WPF/MVVM work;
-- `.ai/standards/coding-standards.md` when ViewModels, commands, async, cancellation, typed state, or binding contracts are involved;
-- `.ai/standards/architecture-principles.md` when UI ownership or backend execution boundaries matter;
-- `.ai/standards/security-and-boundaries.md` when trust, secrets, privacy, environment, account, tenant, export, or permission scope is visible;
-- `.ai/standards/service-worker-and-job-design.md` when UI controls/observes services, workers, jobs, schedulers, or background work;
+- `.agents/standards/ui-design-standards.md`;
+- `.agents/standards/wpf-mvvm-standards.md` for WPF/MVVM work;
+- `.agents/standards/coding-standards.md` when ViewModels, commands, async, cancellation, typed state, or binding contracts are involved;
+- `.agents/standards/architecture-principles.md` when UI ownership or backend execution boundaries matter;
+- `.agents/standards/security-and-boundaries.md` when trust, secrets, privacy, environment, account, tenant, export, or permission scope is visible;
+- `.agents/standards/service-worker-and-job-design.md` when UI controls/observes services, workers, jobs, schedulers, or background work;
 - relevant Views, ViewModels, commands, services, display models, resources, converters, styles, tests, and docs;
 - current git diff/status when available.
+
+## Review Scope
+
+For a general UI review, inventory the screens, dialogs, shared controls, and workflows. Map their reachable states and supported variants, including input method, scaling, and accessibility where applicable. Record coverage and open checks. For a review of a specific change or screen, follow that workflow and the shared controls, navigation, or persistence it depends on.
 
 ## Core Checks
 
@@ -115,6 +119,8 @@ For destructive, irreversible, privileged, privacy-sensitive, financial, securit
 
 ## Testing and Verification
 
+Match evidence to the behavior under review. A screenshot documents a rendered state. Exercise or inspect appropriate evidence for keyboard operation, focus, accessibility, responsiveness, and state transitions. Record the surface, state, and environment exercised. For a UI automation failure, capture the active window and visible state, and retain screenshots or logs when practical and safe to share.
+
 Review whether UI behavior is tested at the right level:
 
 - ViewModel tests for state transitions, command availability, validation, selection behavior, progress aggregation, display text mapping, and stale update handling;
@@ -147,9 +153,9 @@ Report:
 1. Overall UI verdict.
 2. Findings grouped by severity.
 3. For each finding: severity, location/screen/symbol, problem, evidence/scenario, user impact, suggested fix, and whether it is a state, accessibility, layout, wording, MVVM, performance, safety, or test issue.
-4. Areas inspected.
-5. Areas not inspected.
-6. Verification performed or still recommended.
+4. Surfaces, states, and variants inspected.
+5. Open checks within scope and the evidence needed to finish them.
+6. Source and visual evidence inspected, existing test coverage, interactions exercised, and remaining runtime or acceptance checks.
 7. Whether `code-review`, `architecture-review`, `refactor-planning`, or `documentation-refresh` is warranted.
 8. Open questions.
 

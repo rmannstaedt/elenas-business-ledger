@@ -52,17 +52,17 @@ Read only the relevant subset of:
 
 - `AGENTS.md`;
 - `README.md`;
-- `.ai/project-profile.md`, if present;
+- `.agents/project-profile.md`, if present;
 - relevant project docs under `docs/`;
-- `.ai/context/architecture.md`, `.ai/context/decisions.md`, `.ai/context/progress.md`, and `.ai/context/HANDOFF.md`, if present;
-- `.ai/standards/architecture-principles.md`;
-- `.ai/standards/coding-standards.md` when coding standards affect structure;
-- `.ai/standards/domain-data-integrity.md` when durable business entities, financial records, audit history, cross-record state, external-system synchronization, or identity/lineage concerns are involved;
-- `.ai/standards/service-worker-and-job-design.md` when services, workers, schedulers, queues, jobs, IPC, or background processing are involved;
-- `.ai/standards/persistence-and-artifacts.md` when durable files, manifests, reports, logs, import/export, or artifact formats are involved;
-- `.ai/standards/database-standards.md` when SQL, SQLite, EF Core, transactions, migrations, or database-backed persistence are involved;
-- `.ai/standards/security-and-boundaries.md` when trust, paths, secrets, IPC, external processes, network, installers, permissions, or privacy are involved;
-- `.ai/standards/ui-design-standards.md` and `.ai/standards/wpf-mvvm-standards.md` when UI, WPF, commands, view state, or ViewModels are involved;
+- `.agents/context/architecture.md`, `.agents/context/decisions.md`, `.agents/context/progress.md`, and `.agents/context/HANDOFF.md`, if present;
+- `.agents/standards/architecture-principles.md`;
+- `.agents/standards/coding-standards.md` when coding standards affect structure;
+- `.agents/standards/domain-data-integrity.md` when durable business entities, financial records, audit history, cross-record state, external-system synchronization, or identity/lineage concerns are involved;
+- `.agents/standards/service-worker-and-job-design.md` when services, workers, schedulers, queues, jobs, IPC, or background processing are involved;
+- `.agents/standards/persistence-and-artifacts.md` when durable files, manifests, reports, logs, import/export, or artifact formats are involved;
+- `.agents/standards/database-standards.md` when SQL, SQLite, EF Core, transactions, migrations, or database-backed persistence are involved;
+- `.agents/standards/security-and-boundaries.md` when trust, paths, secrets, IPC, external processes, network, installers, permissions, or privacy are involved;
+- `.agents/standards/ui-design-standards.md` and `.agents/standards/wpf-mvvm-standards.md` when UI, WPF, commands, view state, or ViewModels are involved;
 - relevant source and test files;
 - current git status and diff when available.
 
@@ -70,7 +70,7 @@ Do not read every document mechanically. Read what is relevant to the architectu
 
 ## Review Scope
 
-Default to reviewing the architectural impact of the current change or the user’s stated concern.
+Use the requested scope. For a general or whole-solution review, inventory the projects, composition roots, runtime roles, external dependencies, durable stores, significant workflows, and supporting tests. For a review of a change or a named workflow, follow the connected boundaries needed to assess it.
 
 If the user asks for a general architecture review, inspect the solution at a high level first, then follow high-risk paths in depth. Use the current diff, recent changes, or stated concern as the entry point, but do not treat changed files as the full boundary. Architectural drift often appears in callers, registrations, tests, runtime wiring, configuration, persistence, or adjacent services that were not directly edited.
 
@@ -93,6 +93,8 @@ Inspect relevant:
 - documentation when it claims architectural guarantees.
 
 For large solutions, prefer depth on high-risk architectural paths over shallow commentary on every file. If one pass is not enough, divide the review into explicit passes such as layering, runtime topology, workflow ownership, persistence/artifacts, UI boundaries, database boundaries, security boundaries, and testability.
+
+For broad reviews, map each applicable checklist area to the components and workflows inspected. Record the evidence, conclusions, and open checks, including where the design checks out. Identify any area you could not assess and what evidence would close the gap.
 
 ## Core Architecture Checks
 
@@ -332,7 +334,7 @@ Report:
 5. Affected files, projects, layers, runtime areas, or durable formats.
 6. Authoritative source / mutation-read matrix for high-risk split-source workflows, when relevant.
 7. Documentation/code mismatches, if any.
-8. Verification performed or still recommended.
+8. Evidence inspected, existing test coverage, verification run for this review, and remaining runtime or acceptance checks.
 9. Whether `code-review`, `refactor-planning`, or `documentation-refresh` is warranted.
 10. Open questions.
 
