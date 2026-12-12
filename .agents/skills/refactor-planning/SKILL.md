@@ -1,6 +1,6 @@
 ---
 name: refactor-planning
-description: Evaluate and plan behavior-preserving structural changes before editing: moving responsibilities, splitting or consolidating classes, changing abstractions, altering dependency flow, or reducing design drift. Creates persistent plans when warranted.
+description: "Evaluate and plan behavior-preserving structural changes before editing: moving responsibilities, splitting or consolidating classes, changing abstractions, altering dependency flow, or reducing design drift. Creates persistent plans when warranted."
 ---
 
 # Refactor Planning
@@ -9,7 +9,7 @@ Use this skill before making structural changes, moving responsibilities, splitt
 
 This skill is for diagnosis and planning. It should not edit source code unless the user explicitly asks for implementation after the plan.
 
-For non-trivial refactors, multi-stage changes, safety-sensitive work, cross-layer changes, UI behavior changes, database/persistence changes, or work likely to continue across sessions, create or update a persistent implementation plan under `.ai/implementation-plans/active/`.
+For non-trivial refactors, multi-stage changes, safety-sensitive work, cross-layer changes, UI behavior changes, database/persistence changes, or work likely to continue across sessions, create or update a persistent implementation plan under `.agents/implementation-plans/active/`.
 
 ## Goal
 
@@ -51,7 +51,7 @@ In planning mode:
 - do not run broad automated rewrites;
 - produce a clear plan the user can approve, reject, split, or execute later.
 
-Creating or updating a plan file under `.ai/implementation-plans/active/` is allowed when a persistent plan is warranted. That file is a planning artifact, not source code and not authoritative architecture documentation.
+Creating or updating a plan file under `.agents/implementation-plans/active/` is allowed when a persistent plan is warranted. That file is a planning artifact, not source code and not authoritative architecture documentation.
 
 Only enter implementation mode if the user explicitly asks for the plan to be implemented.
 
@@ -61,17 +61,17 @@ Read the relevant subset of:
 
 - `AGENTS.md`;
 - `README.md`;
-- `.ai/project-profile.md`, if present;
+- `.agents/project-profile.md`, if present;
 - relevant project docs under `docs/`;
-- `.ai/context/architecture.md`, `.ai/context/decisions.md`, `.ai/context/progress.md`, and `.ai/context/HANDOFF.md`, if present;
-- `.ai/standards/architecture-principles.md`;
-- `.ai/standards/coding-standards.md`;
-- `.ai/standards/testing-and-verification.md`;
-- `.ai/standards/security-and-boundaries.md` when trust or boundaries are involved;
-- `.ai/standards/persistence-and-artifacts.md` when artifacts or durable files are involved;
-- `.ai/standards/database-standards.md` when database work is involved;
-- `.ai/standards/service-worker-and-job-design.md` when services, workers, jobs, schedulers, or background processing are involved;
-- `.ai/standards/ui-design-standards.md` and `.ai/standards/wpf-mvvm-standards.md` when UI/WPF work is involved;
+- `.agents/context/architecture.md`, `.agents/context/decisions.md`, `.agents/context/progress.md`, and `.agents/context/HANDOFF.md`, if present;
+- `.agents/standards/architecture-principles.md`;
+- `.agents/standards/coding-standards.md`;
+- `.agents/standards/testing-and-verification.md`;
+- `.agents/standards/security-and-boundaries.md` when trust or boundaries are involved;
+- `.agents/standards/persistence-and-artifacts.md` when artifacts or durable files are involved;
+- `.agents/standards/database-standards.md` when database work is involved;
+- `.agents/standards/service-worker-and-job-design.md` when services, workers, jobs, schedulers, or background processing are involved;
+- `.agents/standards/ui-design-standards.md` and `.agents/standards/wpf-mvvm-standards.md` when UI/WPF work is involved;
 - relevant source and test files;
 - current git status and diff when available;
 - existing active implementation plans when work may overlap.
@@ -180,7 +180,7 @@ If required behavior is unclear, ask or mark uncertainty before planning risky c
 
 ## Persistent Implementation Plans
 
-For non-trivial refactors, multi-stage changes, safety-sensitive work, cross-layer changes, or work likely to continue across sessions, create or update a plan under `.ai/implementation-plans/active/`.
+For non-trivial refactors, multi-stage changes, safety-sensitive work, cross-layer changes, or work likely to continue across sessions, create or update a plan under `.agents/implementation-plans/active/`.
 
 Use a dated, descriptive filename such as `YYYY-MM-DD-short-topic.md`.
 
@@ -204,11 +204,13 @@ Persistent plans must include:
 - final user test instructions;
 - completion log.
 
-Use `.ai/templates/implementation-plan.template.md` when available.
+Use `.agents/templates/implementation-plan.template.md` when available.
 
 Do not treat implementation plans as authoritative architecture. They are execution guidance. If implementation changes durable architecture, rules, public behavior, safety guarantees, runtime topology, or project state, include a `documentation-refresh` stage or follow-up.
 
 ## Verification Planning
+
+When behavior that must be preserved is uncertain, plan a focused characterization check before changing the structure. Use existing coverage when it demonstrates the behavior and exercise the real boundary when that boundary determines the outcome.
 
 For each meaningful step, identify verification:
 
@@ -229,12 +231,12 @@ Identify documentation that may need refresh after implementation:
 
 - `README.md`;
 - `AGENTS.md`;
-- `.ai/project-profile.md`;
+- `.agents/project-profile.md`;
 - formal docs under `docs/`;
-- `.ai/context/architecture.md`;
-- `.ai/context/decisions.md`;
-- `.ai/context/progress.md`;
-- relevant `.ai/standards/*` if project rules changed.
+- `.agents/context/architecture.md`;
+- `.agents/context/decisions.md`;
+- `.agents/context/progress.md`;
+- relevant `.agents/standards/*` if project rules changed.
 
 Do not update docs during planning unless explicitly asked, except for the persistent plan produced by this skill.
 

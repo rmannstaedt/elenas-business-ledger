@@ -38,12 +38,12 @@ Read the relevant subset of:
 
 - `README.md`;
 - `AGENTS.md`;
-- `.ai/project-profile.md`, if present;
+- `.agents/project-profile.md`, if present;
 - authoritative project docs under `docs/`;
-- `.ai/context/*`, if present;
-- `.ai/standards/*` when standards routing or rule text is affected;
-- `.ai/prompts/*` or recurring prompt guidance when onboarding guidance may be affected;
-- `.ai/implementation-plans/active/*`, `.ai/implementation-plans/completed/*`, and `.ai/implementation-plans/superseded/*` when related plans exist;
+- `.agents/context/*`, if present;
+- `.agents/standards/*` when standards routing or rule text is affected;
+- `.agents/prompts/*` or recurring prompt guidance when onboarding guidance may be affected;
+- `.agents/implementation-plans/active/*`, `.agents/implementation-plans/completed/*`, and `.agents/implementation-plans/superseded/*` when related plans exist;
 - relevant source files;
 - relevant test files;
 - relevant project files;
@@ -62,6 +62,8 @@ Pay special attention to documentation that describes:
 - UI state, command availability, validation, progress, accessibility, and control-surface behavior;
 - database schema, migrations, concurrency, transactions, and data access rules.
 
+Before updating a status or acceptance claim, check the related active or completed plan against the latest verification evidence. Record implementation, verification, and user acceptance as separate facts when their status differs. Check any tracked links when a plan has moved.
+
 Do not convert implementation plans into permanent architecture documentation automatically. Move durable decisions and implemented behavior into formal docs; leave temporary execution history in implementation-plan or context files.
 
 ## Documentation Roles
@@ -71,10 +73,10 @@ Keep documentation responsibilities separated:
 - Root `README.md` is the human-facing repository entry point.
 - Root `AGENTS.md` is the agent entry point and navigation hub.
 - `docs/` contains formal project documentation when the repository uses it.
-- `.ai/project-profile.md` declares project-specific applicability, build/test commands, target frameworks, and stack choices.
-- `.ai/context/` contains current agent-oriented project state, architecture memory, decisions, progress, and handoff context.
-- `.ai/standards/` contains reusable and project standards.
-- `.ai/implementation-plans/` contains temporary or durable execution plans, not authoritative architecture by itself.
+- `.agents/project-profile.md` declares project-specific applicability, build/test commands, target frameworks, and stack choices.
+- `.agents/context/` contains current agent-oriented project state, architecture memory, decisions, progress, and handoff context.
+- `.agents/standards/` contains reusable and project standards.
+- `.agents/implementation-plans/` contains temporary or durable execution plans, not authoritative architecture by itself.
 - `.agents/skills/` contains Codex skills.
 
 Do not mix these responsibilities unnecessarily.
@@ -104,8 +106,8 @@ When code behavior differs from documentation, prefer truthfulness over aspirati
 7. Update only affected documents and context files.
 8. Preserve stable rule IDs unless the rule itself changes.
 9. If a rule changes meaning, update references and explain the change.
-10. Keep root files concise; move detailed guidance into `docs/`, `.ai/context/`, or `.ai/standards/` as appropriate.
-11. Keep `.ai/context/*` current enough for future sessions.
+10. Keep root files concise; move detailed guidance into `docs/`, `.agents/context/`, or `.agents/standards/` as appropriate.
+11. Keep `.agents/context/*` current enough for future sessions.
 12. Check cross-references, filenames, terminology, command names, paths, and duplicated statements.
 13. Do not invent requirements, implementation progress, safety guarantees, or design decisions unsupported by codebase or project context.
 
@@ -123,7 +125,7 @@ Search for stale:
 - artifact names and schemas;
 - status claims such as implemented, complete, supported, guaranteed, validated, verified, final, or deprecated.
 
-Check that `AGENTS.md`, `README.md`, `.ai/project-profile.md`, `docs/`, `.ai/context/`, implementation plans, and standards do not contradict each other.
+Check that `AGENTS.md`, `README.md`, `.agents/project-profile.md`, `docs/`, `.agents/context/`, implementation plans, and standards do not contradict each other.
 
 ## Handling Code/Documentation Mismatches
 
@@ -139,11 +141,11 @@ Do not fix code during documentation refresh unless explicitly asked.
 
 ## Handoff, Decisions, and Progress
 
-When updating `.ai/context/HANDOFF.md`, include current project state, active goals, important architecture/safety context, files/modules in focus, unresolved issues, recommended next actions, and warnings future sessions should know.
+When updating `.agents/context/HANDOFF.md`, include current project state, active goals, important architecture/safety context, files/modules in focus, unresolved issues, recommended next actions, and warnings future sessions should know.
 
-When updating `.ai/context/decisions.md`, record durable decisions only. Include the decision, rationale, tradeoffs, alternatives when relevant, and implications for future development.
+When updating `.agents/context/decisions.md`, record durable decisions only. Include the decision, rationale, tradeoffs, alternatives when relevant, and implications for future development.
 
-When updating `.ai/context/progress.md`, include recent work completed, current status, important discoveries, documentation/implementation mismatches found, blockers/open questions, recommended next steps, and files/modules in focus. Keep it current; do not turn it into a historical dump.
+When updating `.agents/context/progress.md`, include recent work completed, current status, important discoveries, documentation/implementation mismatches found, blockers/open questions, recommended next steps, and files/modules in focus. Keep it current; do not turn it into a historical dump.
 
 ## Code Comments and XML Docs
 

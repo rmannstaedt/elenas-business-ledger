@@ -1,6 +1,6 @@
 ---
 name: handoff-generation
-description: Prepare concise continuation context for a future Codex session after meaningful work, partial progress, blocked work, or before switching tasks. Use to update .ai/context/HANDOFF.md or the project-approved handoff location.
+description: Prepare concise continuation context for a future Codex session after meaningful work, partial progress, blocked work, or before switching tasks. Use to update .agents/context/HANDOFF.md or the project-approved handoff location.
 ---
 
 # Handoff Generation
@@ -21,22 +21,26 @@ Use this skill:
 
 Do not create a handoff for tiny self-contained edits unless the user asks.
 
+## Handoff Location
+
+Use the path the user requests or the repository’s established handoff. The Ledger’s default is `.agents/context/HANDOFF.md`.
+
 ## Read First
 
 Read the relevant subset of:
 
 - `README.md`;
 - `AGENTS.md`;
-- `.ai/project-profile.md`, if present;
-- `.ai/context/architecture.md`, `.ai/context/decisions.md`, `.ai/context/progress.md`, and existing `.ai/context/HANDOFF.md`, if present;
-- active implementation plans under `.ai/implementation-plans/active/` when related;
+- `.agents/project-profile.md`, if present;
+- `.agents/context/architecture.md`, `.agents/context/decisions.md`, `.agents/context/progress.md`, and existing `.agents/context/HANDOFF.md`, if present;
+- related active plans and completed plans that contain the current implementation or acceptance record;
 - current git status and diff when available;
 - files changed or central to the current task;
 - verification logs or command output from the current session.
 
 ## Handoff Contents
 
-Update `.ai/context/HANDOFF.md` or the project-approved handoff location with:
+Update `.agents/context/HANDOFF.md` or the project-approved handoff location with:
 
 - current project state;
 - current goal and what prompted the work;
@@ -57,7 +61,7 @@ Update `.ai/context/HANDOFF.md` or the project-approved handoff location with:
 - Keep it concise but complete enough for restart.
 - Do not invent implementation progress.
 - Distinguish completed work from proposed work.
-- Distinguish verified behavior from unverified assumptions.
+- Distinguish verified behavior from unverified assumptions. Check earlier status claims against the current plan and available evidence. Record outstanding manual acceptance separately from the implementation result and name any work that depends on it.
 - Include commands actually run; do not claim verification passed unless it did.
 - Avoid copying long transcripts.
 - Avoid sensitive data, secrets, tokens, private keys, connection strings, or unnecessary private paths.

@@ -2,8 +2,8 @@
 
 Read this file before making changes.
 
-This repository uses `AGENTS.md` for compact, always-on Codex guidance. Detailed standards live under `.ai/standards/`.
-Project-specific applicability lives in `.ai/project-profile.md` when present. Repeatable Codex workflows live under `.agents/skills/`.
+This repository uses `AGENTS.md` for compact, always-on Codex guidance. Detailed standards live under `.agents/standards/`.
+Project-specific applicability lives in `.agents/project-profile.md` when present. Repeatable Codex workflows live under `.agents/skills/`.
 
 ## Read first
 
@@ -11,7 +11,7 @@ For most code tasks, read:
 
 - `README.md`, if it exists;
 - `AGENTS.md`;
-- `.ai/project-profile.md`;
+- `.agents/project-profile.md`;
 - relevant project docs under `docs/`;
 - the directly relevant source and test files.
 
@@ -19,18 +19,18 @@ For most code tasks, read:
 
 Use only the standards that match the task and the project profile:
 
-- `.ai/standards/architecture-principles.md` — ownership, layering, dependency direction, runtime boundaries, and design drift.
-- `.ai/standards/coding-standards.md` — C#/.NET code, contracts, async, cancellation, resources, logging, configuration, comments, and maintainability.
-- `.ai/standards/testing-and-verification.md` — tests, build verification, xUnit/FlaUI defaults, analyzers, and completion criteria.
-- `.ai/standards/security-and-boundaries.md` — trust boundaries, secrets, path safety, external input, process execution, network calls, IPC, installers, and privacy.
-- `.ai/standards/tooling-and-dependencies.md` — target framework policy, SDK/global.json, EditorConfig, analyzers, NuGet, and dependency governance.
-- `.ai/standards/persistence-and-artifacts.md` — JSON, JSON Lines, logs, reports, durable files, schema evolution, cleanup, and traceability.
-- `.ai/standards/domain-data-integrity.md` — stable identities, durable references, snapshots, lineage, financial/audit state ownership, and natural-key risks. Apply when durable business data or cross-record state is involved.
-- `.ai/standards/database-standards.md` — SQL, SQLite, EF Core, migrations, transactions, concurrency, and database testing. Apply only when a database component exists.
-- `.ai/standards/service-worker-and-job-design.md` — Windows services, hosted workers, schedulers, durable jobs, queues, resumability, staging, verification, shutdown, and progress. Apply only when those components exist.
-- `.ai/standards/ui-design-standards.md` — generic UI design, state, transitions, progress, accessibility, safety-critical UI, layout, and review.
-- `.ai/standards/wpf-mvvm-standards.md` — WPF-specific MVVM, XAML, binding, threading, dialogs, validation, accessibility, and FlaUI posture. Apply only to WPF projects/components.
-- `.ai/standards/review-checklists.md` — severity model and focused review checklists.
+- `.agents/standards/architecture-principles.md` — ownership, layering, dependency direction, runtime boundaries, and design drift.
+- `.agents/standards/coding-standards.md` — C#/.NET code, contracts, async, cancellation, resources, logging, configuration, comments, and maintainability.
+- `.agents/standards/testing-and-verification.md` — tests, build verification, xUnit/FlaUI defaults, analyzers, and completion criteria.
+- `.agents/standards/security-and-boundaries.md` — trust boundaries, secrets, path safety, external input, process execution, network calls, IPC, installers, and privacy.
+- `.agents/standards/tooling-and-dependencies.md` — target framework policy, SDK/global.json, EditorConfig, analyzers, NuGet, and dependency governance.
+- `.agents/standards/persistence-and-artifacts.md` — JSON, JSON Lines, logs, reports, durable files, schema evolution, cleanup, and traceability.
+- `.agents/standards/domain-data-integrity.md` — stable identities, durable references, snapshots, lineage, financial/audit state ownership, and natural-key risks. Apply when durable business data or cross-record state is involved.
+- `.agents/standards/database-standards.md` — SQL, SQLite, EF Core, migrations, transactions, concurrency, and database testing. Apply only when a database component exists.
+- `.agents/standards/service-worker-and-job-design.md` — Windows services, hosted workers, schedulers, durable jobs, queues, resumability, staging, verification, shutdown, and progress. Apply only when those components exist.
+- `.agents/standards/ui-design-standards.md` — generic UI design, state, transitions, progress, accessibility, safety-critical UI, layout, and review.
+- `.agents/standards/wpf-mvvm-standards.md` — WPF-specific MVVM, XAML, binding, threading, dialogs, validation, accessibility, and FlaUI posture. Apply only to WPF projects/components.
+- `.agents/standards/review-checklists.md` — severity model and focused review checklists.
 
 Do not apply platform-, UI-, service-, storage-, database-, network-, installer-, or domain-specific standards to projects where those concerns are not present.
 
@@ -41,7 +41,7 @@ When `.agents/skills/` exists, use matching skills for repeatable workflows:
 - `architecture-review` — assess architecture, layering, ownership, topology, boundaries, or drift.
 - `code-review` — review changed or existing code for bugs, regressions, unsafe edge cases, weak contracts, local design issues, performance risks, and verification gaps.
 - `implementation-plan` — create or update a persistent implementation plan for non-trivial feature/bug/migration/UI/service/database work before coding.
-- `plan-runner` — execute a persistent implementation plan under `.ai/implementation-plans/active/` stage by stage.
+- `plan-runner` — execute a persistent implementation plan under `.agents/implementation-plans/active/` stage by stage.
 - `refactor-planning` — evaluate and plan behavior-preserving structural changes before editing.
 - `documentation-refresh` — update documentation and AI context after implemented behavior, commands, artifacts, architecture, or project state changes.
 - `handoff-generation` — prepare continuation context for a later session.
@@ -55,7 +55,7 @@ If a relevant skill or standard file does not exist, follow this `AGENTS.md`, th
 Use a tiered standard:
 
 1. **Hard requirements**: correctness, safety, data integrity, security, truthful state, cancellation/retry semantics, non-destructive repository behavior, and declared architecture boundaries. Do not knowingly violate these without explicit user approval or a documented architecture decision.
-2. **Project-profile requirements**: choices declared in `.ai/project-profile.md`, such as UI stack, target frameworks, test stack, storage model, service model, supported Windows versions, and build/test commands.
+2. **Project-profile requirements**: choices declared in `.agents/project-profile.md`, such as UI stack, target frameworks, test stack, storage model, service model, supported Windows versions, and build/test commands.
 3. **Strong defaults**: preferred maintainability, readability, and efficiency practices. Follow them unless the existing project design or a documented decision has a better reason.
 4. **Advisory guidance**: style, polish, naming nuance, and tool preferences. Apply by consequence, not by taste.
 
@@ -66,7 +66,7 @@ Do not turn advisory guidance into noisy review comments. Prefer high-signal fin
 - Preserve existing user-visible behavior unless explicitly asked to change it.
 - Keep changes scoped to the request.
 - Prefer simple, readable, maintainable code over cleverness.
-- Follow the [commenting guidance](.ai/standards/coding-standards.md#comments-and-xml-documentation) whenever adding or changing C# code.
+- Follow the [commenting guidance](.agents/standards/coding-standards.md#comments-and-xml-documentation) whenever adding or changing C# code.
 - Prefer efficient-enough designs for realistic workloads; avoid both premature cleverness and avoidable unbounded memory/I/O/database/UI-thread work.
 - Prefer cohesive design over both god-classes and excessive micro-class fragmentation.
 - Add abstractions only when they clarify ownership, isolate dependencies, protect boundaries, create useful test seams, or remove real duplication.
@@ -81,17 +81,17 @@ Do not turn advisory guidance into noisy review comments. Prefer high-signal fin
 
 ## Target framework policy
 
-Use the target framework and SDK policy declared in `.ai/project-profile.md` or the project files.
+Use the target framework and SDK policy declared in `.agents/project-profile.md` or the project files.
 
 For new projects without a profile, prefer the current approved .NET LTS or STS for the organization/project. Do not retarget or downgrade a project merely to make a local build pass. If the required SDK is unavailable, report that clearly.
 
 ## Persistent implementation plans
 
-Persistent implementation plans live under `.ai/implementation-plans/`:
+Persistent implementation plans live under `.agents/implementation-plans/`:
 
-- `.ai/implementation-plans/active/` — plans currently intended for execution.
-- `.ai/implementation-plans/completed/` — finished plans retained for history.
-- `.ai/implementation-plans/superseded/` — abandoned or replaced plans.
+- `.agents/implementation-plans/active/` — plans currently intended for execution.
+- `.agents/implementation-plans/completed/` — finished plans retained for history.
+- `.agents/implementation-plans/superseded/` — abandoned or replaced plans.
 
 Use `implementation-plan` to create plans for non-trivial feature or bug work.
 Use `refactor-planning` for structural refactors.
@@ -114,7 +114,7 @@ Open questions in implementation plans are decision gates. Do not implement beha
 
 ## Build, test, and verification
 
-Use the narrowest useful build/test/verification command for the change. Prefer commands declared in `.ai/project-profile.md`.
+Use the narrowest useful build/test/verification command for the change. Prefer commands declared in `.agents/project-profile.md`.
 
 Common examples:
 

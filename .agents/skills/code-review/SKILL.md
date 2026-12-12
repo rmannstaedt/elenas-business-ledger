@@ -77,17 +77,17 @@ Read the relevant subset of:
 
 - `AGENTS.md`;
 - `README.md`;
-- `.ai/project-profile.md`, if present;
+- `.agents/project-profile.md`, if present;
 - relevant project docs under `docs/`;
-- `.ai/standards/coding-standards.md`;
-- `.ai/standards/review-checklists.md`;
-- `.ai/standards/architecture-principles.md` when ownership or boundaries matter;
-- `.ai/standards/domain-data-integrity.md` when durable business entities, financial records, audit history, cross-record state, external-system synchronization, identity, lineage, references, or snapshots are involved;
-- `.ai/standards/security-and-boundaries.md` when trust, paths, external inputs, secrets, IPC, network, processes, installers, or privacy are involved;
-- `.ai/standards/persistence-and-artifacts.md` when files, JSON, JSONL, logs, reports, import/export, artifacts, or durable state are involved;
-- `.ai/standards/database-standards.md` when SQL, SQLite, EF Core, migrations, transactions, or database persistence are involved;
-- `.ai/standards/service-worker-and-job-design.md` when services, workers, queues, schedulers, jobs, retry, resume, shutdown, staging, or progress are involved;
-- `.ai/standards/ui-design-standards.md` and `.ai/standards/wpf-mvvm-standards.md` when UI, WPF, commands, state, binding, selection, accessibility, or ViewModels are involved;
+- `.agents/standards/coding-standards.md`;
+- `.agents/standards/review-checklists.md`;
+- `.agents/standards/architecture-principles.md` when ownership or boundaries matter;
+- `.agents/standards/domain-data-integrity.md` when durable business entities, financial records, audit history, cross-record state, external-system synchronization, identity, lineage, references, or snapshots are involved;
+- `.agents/standards/security-and-boundaries.md` when trust, paths, external inputs, secrets, IPC, network, processes, installers, or privacy are involved;
+- `.agents/standards/persistence-and-artifacts.md` when files, JSON, JSONL, logs, reports, import/export, artifacts, or durable state are involved;
+- `.agents/standards/database-standards.md` when SQL, SQLite, EF Core, migrations, transactions, or database persistence are involved;
+- `.agents/standards/service-worker-and-job-design.md` when services, workers, queues, schedulers, jobs, retry, resume, shutdown, staging, or progress are involved;
+- `.agents/standards/ui-design-standards.md` and `.agents/standards/wpf-mvvm-standards.md` when UI, WPF, commands, state, binding, selection, accessibility, or ViewModels are involved;
 - relevant source and test files;
 - current git diff/status when available.
 
@@ -97,9 +97,9 @@ Do not read every document mechanically. Read what is relevant to the review sco
 
 ## Review Scope
 
-Default to a whole-solution impact review when the user asks for a general code review.
+For a general or whole-solution review, inventory the projects, entry points, tests, and behavior-affecting configuration, scripts, schemas, or migrations. Track which applicable checklist areas were examined for each component and what remains open.
 
-If the user provides a specific diff, file, or concern, focus there but follow consequences through callers, implementations, tests, contracts, DTOs, persistence/artifact paths, DI registrations, UI/CLI entry points, database queries/migrations, service/job paths, verification/finalization paths, and error-reporting paths when relevant.
+For a PR, diff, file, or named change, focus on that scope and trace the relevant consequences through callers, implementations, tests, contracts, DTOs, persistence/artifact paths, DI registrations, UI/CLI entry points, database queries/migrations, service/job paths, verification/finalization paths, and error-reporting paths. If a general review names an area for extra attention, give that area more depth within the general review.
 
 For a stateful UI or unintended-mutation defect, do not stop after finding one plausible event handler. Inventory every route by which framework or application state can write to the model, including bindings and their update triggers, selection/current-item synchronization, validation and converters, event handlers, commands, behaviors, collection-view state, and deferred callbacks. Compare the lifetime and identity of each source with the lifetime and identity of the record being edited. A programmatic or framework-generated value change is not evidence of user intent.
 
@@ -214,10 +214,9 @@ For each finding include:
 Then include:
 
 - review scope;
-- files/areas inspected;
-- important areas not inspected, if any;
-- verification status;
-- remaining test gaps;
+- files and applicable checklist areas inspected, including sound areas in a broad review;
+- open areas within scope and the evidence needed to assess them;
+- source evidence, existing test coverage, verification run for this review, and remaining test or runtime gaps;
 - mutation/read-source gaps in split-source workflows, when relevant;
 - whether documentation refresh is warranted;
 - whether architecture review is warranted;

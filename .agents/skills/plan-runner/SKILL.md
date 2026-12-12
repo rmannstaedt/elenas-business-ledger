@@ -1,15 +1,15 @@
 ---
 name: plan-runner
-description: Execute an existing persistent implementation plan under .ai/implementation-plans/active stage by stage. Use when the user asks to continue or run an active plan. Preserves decision gates, verification gates, and final user test instructions.
+description: Execute an existing persistent implementation plan under .agents/implementation-plans/active stage by stage. Use when the user asks to continue or run an active plan. Preserves decision gates, verification gates, and final user test instructions.
 ---
 
 # Plan Runner
 
 Use this skill to execute a persistent implementation plan stage by stage.
 
-This skill runs an existing plan from `.ai/implementation-plans/active/`. It should not invent a plan from scratch. Plans are normally created by `implementation-plan`, `refactor-planning`, or manually by the project owner.
+This skill runs an existing plan from `.agents/implementation-plans/active/`. It should not invent a plan from scratch. Plans are normally created by `implementation-plan`, `refactor-planning`, or manually by the project owner.
 
-The runner must preserve control points: automate implementation work where safe, but stop for open questions, failed verification, stale plans, safety-sensitive decisions, public behavior changes, durable format changes, explicit approval requirements, manual testing gates, unrelated working-tree changes, or unavailable required access.
+A request to run a plan authorizes the accepted stages and their specified reviews, verification, and documentation within the user’s requested scope. Honor explicit limits, required approval, manual test prerequisites, and verification gates. Resolve recoverable issues within scope and continue work that has satisfied its prerequisites.
 
 At the end of every stage, explicitly classify what the user is expected to do as either **User action required** or **No blocking user action**.
 
@@ -37,7 +37,7 @@ Use this skill when:
 - the user asks to implement an existing implementation plan;
 - the user asks to continue an active plan;
 - the user asks to run the next stage of a plan;
-- a staged refactor or feature plan exists under `.ai/implementation-plans/active/`;
+- a staged refactor or feature plan exists under `.agents/implementation-plans/active/`;
 - prior work needs to continue from durable plan state rather than chat memory.
 
 Do not use this skill when:
@@ -52,21 +52,23 @@ If no suitable plan exists, recommend `implementation-plan` or `refactor-plannin
 
 ## Read First
 
+Use the [project companion](references/project-guidance.md) when its applicability matches the checkout, especially when filing plans or checking their Visual Studio entries.
+
 Read the relevant subset of:
 
 - `AGENTS.md`;
 - `README.md`;
-- `.ai/project-profile.md`, if present;
-- the selected implementation plan under `.ai/implementation-plans/active/`;
-- `.ai/context/architecture.md`, `.ai/context/decisions.md`, `.ai/context/progress.md`, and `.ai/context/HANDOFF.md`, if present;
-- `.ai/standards/architecture-principles.md`;
-- `.ai/standards/coding-standards.md`;
-- `.ai/standards/testing-and-verification.md`;
-- `.ai/standards/security-and-boundaries.md` when boundaries are involved;
-- `.ai/standards/persistence-and-artifacts.md` when artifacts or durable files are involved;
-- `.ai/standards/database-standards.md` when database work is involved;
-- `.ai/standards/service-worker-and-job-design.md` when services, workers, schedulers, queues, jobs, or background processing are involved;
-- `.ai/standards/ui-design-standards.md` and `.ai/standards/wpf-mvvm-standards.md` when UI/WPF work is involved;
+- `.agents/project-profile.md`, if present;
+- the selected implementation plan under `.agents/implementation-plans/active/`;
+- `.agents/context/architecture.md`, `.agents/context/decisions.md`, `.agents/context/progress.md`, and `.agents/context/HANDOFF.md`, if present;
+- `.agents/standards/architecture-principles.md`;
+- `.agents/standards/coding-standards.md`;
+- `.agents/standards/testing-and-verification.md`;
+- `.agents/standards/security-and-boundaries.md` when boundaries are involved;
+- `.agents/standards/persistence-and-artifacts.md` when artifacts or durable files are involved;
+- `.agents/standards/database-standards.md` when database work is involved;
+- `.agents/standards/service-worker-and-job-design.md` when services, workers, schedulers, queues, jobs, or background processing are involved;
+- `.agents/standards/ui-design-standards.md` and `.agents/standards/wpf-mvvm-standards.md` when UI/WPF work is involved;
 - relevant docs listed by the plan;
 - relevant source and test files;
 - current git status and diff when available.
@@ -79,7 +81,7 @@ If the user names a specific active plan, use that plan.
 
 If the user asks generally to continue or run implementation plans:
 
-1. Inspect `.ai/implementation-plans/active/`.
+1. Inspect `.agents/implementation-plans/active/`.
 2. List active plans found.
 3. If exactly one active plan exists, select it.
 4. If multiple active plans exist, ask the user which one to run.
@@ -104,25 +106,15 @@ Check:
 - the plan contains final user test instructions, or the current run can add them before completion;
 - the working tree state is understood.
 
-If the plan is stale, ambiguous, contradicted by current code, missing important decisions, or unsafe to continue, stop and report the exact issue before implementing.
+Resolve routine drift such as moved files using current repository evidence. If stale assumptions, conflicting changes, or missing decisions make a stage unsafe or ambiguous, report the exact dependency and hold the affected work.
 
 ## Open Questions and User Input
 
-Open questions are decision gates.
+Before implementing, read every remaining stage in the requested scope, including reviews and verification. Check its assumptions, open questions, and prerequisites. Record decisions already settled by the user, the accepted plan, or authoritative project guidance. Resolve routine implementation choices using current evidence.
 
-Before implementing a stage, check whether any open question affects the current stage or any later irreversible decision.
+An open question is a gate when work in scope depends on a material choice about behavior, safety, architecture, contracts, or durable data, and proceeding would require guessing at intent or expanding authorization. Ask for all known required decisions together under **Decision Points** before implementation. Name each affected stage, meaningful options, the supported recommendation if any, the consequences, and the exact answer needed. Continue independent preparation while awaiting answers, and record the answers in the plan.
 
-If yes:
-
-- stop;
-- list the relevant questions in a **Decision Points** section;
-- for each decision, state the recommended/default answer from the plan when one exists;
-- list meaningful alternatives or say no safe alternative is known;
-- explain why each answer matters to safety, architecture, behavior, artifacts, verification, user experience, or maintainability;
-- ask for the exact input needed to continue;
-- do not silently choose defaults unless the answer is already present in the current session or an authoritative project document.
-
-If implementation discovers a new decision point, add it to the plan and stop before proceeding if it affects behavior, safety, security, architecture, durable formats, public contracts, persistence, migrations, UI behavior, or user-visible results.
+If new evidence exposes a decision that could not reasonably be identified in preflight, check it against existing decisions. Ask only if the same gate criteria apply. Record the decision, hold dependent work, and proceed with authorized independent work.
 
 ## Stage Execution Rules
 
@@ -136,7 +128,7 @@ For each stage:
 4. Implement only the planned changes for that stage.
 5. Preserve the behavior-preserving boundary.
 6. Avoid broad rewrites and unrelated cleanup.
-7. Run or recommend the stage’s verification.
+7. Run the required verification where available. Diagnose failed checks, fix recoverable issues within scope, and rerun affected checks. Record unavailable checks and hold dependent work when the evidence is required.
 8. Update the implementation plan with results.
 9. Classify the end-of-stage user action.
 10. If this is the final implementation/documentation stage, prepare completed-plan user test instructions.
@@ -170,11 +162,11 @@ Non-blocking actions include:
 - awareness of residual risks that do not affect the next stage;
 - review stop points whose only purpose is to make completed work visible and contain no explicit approval requirement.
 
-If a plan says the runner may not continue automatically after a stage, translate that into a concrete blocking action. If no concrete action exists, report the review note as non-blocking and continue.
+Complete a routine review checkpoint by performing the review and recording its results. Honor a specific instruction to wait or a concrete prerequisite such as user approval or a manual test. Continue after a completed routine review when the next authorized stage is ready.
 
 ## Stop Conditions
 
-Stop before proceeding when:
+Hold the affected work when:
 
 - an open question affects the current or next stage;
 - build, tests, analyzers, migration checks, UI automation, or other required verification fails;
@@ -185,7 +177,7 @@ Stop before proceeding when:
 - runtime topology or dependency direction may change outside the approved plan;
 - the stage reaches a review stop point with a concrete blocking action;
 - the plan requires manual verification before continuing;
-- the working tree contains unexpected unrelated changes.
+- unexpected working-tree changes prevent the stage from proceeding safely.
 
 When stopping, explain what was completed, what was not completed, why execution stopped, the exact user action required, each decision point with recommendation/alternatives/impact, and which stage should run next after approval.
 
@@ -227,9 +219,9 @@ After each stage, update the implementation plan with:
 
 Do not mark a stage complete unless completion criteria are satisfied or the user explicitly accepts remaining work.
 
-If a plan is finished, move or recommend moving it from `.ai/implementation-plans/active/` to `.ai/implementation-plans/completed/`. If replaced or no longer valid, move or recommend moving it to `.ai/implementation-plans/superseded/`.
+Keep a plan active when stages remain and record the next stage. When closing a finished plan, file it under `.agents/implementation-plans/completed/`. File a plan that has been explicitly replaced under `.agents/implementation-plans/superseded/`. Record any required final user acceptance that is still pending and respect any explicit gate that makes it a prerequisite for closure or release.
 
-When moving implementation plans, update repository bookkeeping only if the repository already tracks documentation/plan files in solution files, manifests, project metadata, or docs indexes. Do not add Visual Studio-specific bookkeeping unless the project already uses it.
+When creating or moving plans, update existing solution items, manifests, or indexes that track them. Verify the destination path and its matching entry, and check that any replaced path is absent from both file navigation and the relevant tracking entry.
 
 ## Follow-On Skills
 
@@ -240,7 +232,7 @@ Run or recommend follow-on skills when the plan calls for them:
 - `architecture-review` when layer ownership, dependency direction, runtime topology, service boundaries, or major workflow ownership changed.
 - `ui-review` when user-facing UI behavior, accessibility, command state, progress, layout, or WPF/MVVM behavior changed.
 
-If a follow-on skill is required by the plan, do not silently omit it. Either run it if scope is authorized, or stop and request the required scope.
+Run the plan’s required follow-on skills within the authorized scope. Report any required review that cannot run and check for an authorized equivalent. Request approval for an actual scope expansion or additional permission when it is needed.
 
 ## Verification
 
